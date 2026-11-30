@@ -277,12 +277,13 @@ if (lookupBtn && dateInput && outputArea) {
 
             resultDiv.appendChild(charText); 
             resultDiv.appendChild(charImg);  
-            resultDiv.appendChild(characterAudio);
+           
 
             if(matchedSign.audio) { 
                 const characterAudio = document.createElement('audio');
                 characterAudio.src = matchedSign.audio;
                 characterAudio.controls = true; 
+                resultDiv.appendChild(characterAudio); 
             }
 
         } else {
