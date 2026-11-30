@@ -185,7 +185,13 @@ if (signContainer && outputArea) {
         charButton.textContent = `${sign.character} (${sign.name})`;
 
         // 3. Wire the event listener using addEventListener (as taught in lecture)
-        charButton.addEventListener('click', (event) => {
+        charButton.addEventListener('click', (event) => { 
+
+            if (sign.audio) { 
+                const characterAudio = document.createElement('audio'); 
+                characterAudio.src = sign.audio;
+                
+            };
             // Clear previous results from the output area
             outputArea.textContent = '';
 
