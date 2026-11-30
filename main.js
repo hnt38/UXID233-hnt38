@@ -189,7 +189,7 @@ if (signContainer && outputArea) {
 
             if (sign.audio) { 
                 const characterAudio = new Audio(sign.audio); 
-                characterAudio.src = sign.audio;
+                characterAudio.play();
                 
             };
             // Clear previous results from the output area
