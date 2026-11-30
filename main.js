@@ -48,7 +48,7 @@ const zodiacSigns = [
         start: { month: 7, day: 23 },
         end: { month: 8, day: 22 },
         image: "images/cloud_resize.jpg",
-        audio: "audio/cloud.mp3"
+        audio: "audio/cloud.mp3.mp3"
     }, 
     { 
         name: "Virgo",
