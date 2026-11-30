@@ -209,6 +209,8 @@ if (signContainer && outputArea) {
         signContainer.appendChild(charButton);
     });
 } 
+ 
+
 // Birthday lookup button event listener
 if (lookupBtn && dateInput && outputArea) {
     lookupBtn.addEventListener('click', () => {
@@ -218,6 +220,7 @@ if (lookupBtn && dateInput && outputArea) {
             outputArea.textContent = 'Please enter a valid date.';
             return;
         }
+
         const [year, monthStr, dayStr] = text.split('-');
         const month = parseInt(monthStr, 10);
         const day = parseInt(dayStr, 10);
@@ -231,9 +234,10 @@ if (lookupBtn && dateInput && outputArea) {
 
         if (matchedSign) {
             const zodiac = document.createElement('h3');
-            zodiac.textContent = `Zodiac Sign: ${matchedSign.name}`; 
+            zodiac.textContent = `Zodiac Sign: ${matchedSign.name}`;
 
-            const charImage = document.createElement('img'); 
+            // Create image element with safe fallback
+            const charImg = document.createElement('img');
             charImg.src = matchedSign.image || (matchedSign.img ? matchedSign.img.src : '');
             charImg.alt = matchedSign.character;
             charImg.classList.add('result-image');
@@ -241,15 +245,18 @@ if (lookupBtn && dateInput && outputArea) {
             const charText = document.createElement('p');
             charText.textContent = `FF7 Character: ${matchedSign.character} | Date Range: ${matchedSign.dateRange}`;
 
-            resultDiv.appendChild(zodiac); 
+            // Append everything correctly
+            resultDiv.appendChild(zodiac);
+            resultDiv.appendChild(charImg);
             resultDiv.appendChild(charText);
+
         } else {
             resultDiv.textContent = 'No matching zodiac sign found.';
         }
 
         outputArea.appendChild(resultDiv);
     });
-} 
+}
 
 
 
