@@ -188,7 +188,7 @@ if (signContainer && outputArea) {
         charButton.addEventListener('click', (event) => { 
 
             if (sign.audio) { 
-                const characterAudio = document.createElement('audio'); 
+                const characterAudio = new Audio(sign.audio); 
                 characterAudio.src = sign.audio;
                 
             };
