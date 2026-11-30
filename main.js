@@ -260,8 +260,7 @@ if (lookupBtn && dateInput && outputArea) {
 
             const charImg = document.createElement('img'); 
 
-            charImg.src = matchedSign.image || (matchedSign.img ? matchedSign.img.src : '');
-
+            charImg.src = matchedSign.image;
             charImg.alt = matchedSign.character;
 
             charImg.classList.add('result-image');
@@ -276,7 +275,8 @@ if (lookupBtn && dateInput && outputArea) {
 
             resultDiv.appendChild(zodiac); 
 
-            resultDiv.appendChild(charText);
+            resultDiv.appendChild(charText); 
+            resultDiv.appendChild(charImg);
 
         } else {
 
