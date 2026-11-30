@@ -48,7 +48,7 @@ const zodiacSigns = [
         start: { month: 7, day: 23 },
         end: { month: 8, day: 22 },
         image: "images/cloud_resize.jpg",
-        audio: "assets/audio/cloud.mp3"
+        audio: "audio/cloud.mp3"
     }, 
     { 
         name: "Virgo",
@@ -276,7 +276,14 @@ if (lookupBtn && dateInput && outputArea) {
             resultDiv.appendChild(zodiac); 
 
             resultDiv.appendChild(charText); 
-            resultDiv.appendChild(charImg);
+            resultDiv.appendChild(charImg);  
+            resultDiv.appendChild(characterAudio);
+
+            if(matchedSign.audio) { 
+                const characterAudio = document.createElement('audio');
+                characterAudio.src = matchedSign.audio;
+                characterAudio.controls = true; 
+            }
 
         } else {
 
