@@ -218,7 +218,8 @@ if (lookupBtn && dateInput && outputArea) {
             outputArea.textContent = 'Please enter a valid date.';
             return;
         }
-
+        const month = selectedDate.getMonth() + 1; // getMonth() returns 0-11, so add 1
+        const day = selectedDate.getDate();
         const matchedSign = findDate(month, day);
 
         outputArea.textContent = ''; // Clear previous output
