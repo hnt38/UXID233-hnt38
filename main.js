@@ -11,7 +11,7 @@ const zodiacSigns = [
         dateRange: "March 21 - April 19", 
         start: { month: 3, day: 21 }, 
         end: { month: 4, day: 19 },  
-        image: "assets/images/barret.jpg",
+        image: "images/barret_resize.jpg",
         audio: "assets/audio/barrett.mp3" 
     }, 
     {
@@ -20,7 +20,7 @@ const zodiacSigns = [
         dateRange: "April 20 - May 20", 
         start: { month: 4, day: 20 },
         end: { month: 5, day: 20 },
-        image: "assets/images/tifa.jpg",
+        image: "images/tifa2.jpg",
         audio: "assets/audio/tifa.mp3" ,
     }, 
     { 
@@ -47,7 +47,7 @@ const zodiacSigns = [
         dateRange: "July 23 - August 22",
         start: { month: 7, day: 23 },
         end: { month: 8, day: 22 },
-        image: "assets/images/cloud.jpg",
+        image: "images/cloud_resize.jpg",
         audio: "assets/audio/cloud.mp3"
     }, 
     { 
@@ -56,7 +56,7 @@ const zodiacSigns = [
         dateRange: "August 23 - September 22", 
         start: { month: 8, day: 23 },
         end: { month: 9, day: 22 },
-        img: "assets/images/aerith_resize.jpg",
+        image: "images/aerith_resize.jpg",
         audio: "assets/audio/aerith.mp3"
     },
     { 
@@ -65,17 +65,17 @@ const zodiacSigns = [
         dateRange: "September 23 - October 22",
         start: { month: 9, day: 23 },
         end: { month: 10, day: 22 },
-        image: "assets/images/vincent.jpg",
+        image: "images/vincent.jpg",
         audio: "assets/audio/vincent.mp3"
     }, 
     {
         name: "Scorpio",
-        character: "Yuffie Kisaragi",
+        character: "Sephiroth",
         dateRange: "October 23 - November 21",
         start: { month: 10, day: 23 },
         end: { month: 11, day: 21 },
-        image: "assets/images/yuffie.jpg",
-        audio: "assets/audio/yuffie.mp3"
+        image: "images/sephiroth_resize.jpg",
+        audio: "assets/audio/sephiroth.mp3"
     }, 
     { 
         name:"Sagittarius",
@@ -83,7 +83,7 @@ const zodiacSigns = [
         dateRange: "November 22 - December 21", 
         start: { month: 11, day: 22 },
         end: { month: 12, day: 21 },
-        image: "assets/images/reno.jpg",
+        image: "images/reno_resize.jpg",
         audio: "assets/audio/reno.mp3"
     },
     {
@@ -92,7 +92,7 @@ const zodiacSigns = [
         dateRange: "December 22 - January 19",
         start: { month: 12, day: 22 },
         end: { month: 1, day: 19 },
-        image: "assets/images/rufus.jpg",
+        image: "images/rufus_resize.jpg",
         audio: "assets/audio/rufus.mp3"
     },
     {
@@ -101,17 +101,17 @@ const zodiacSigns = [
         dateRange: "January 20 - February 18", 
         start: { month: 1, day: 20 }, 
         end: { month: 2, day: 18 }, 
-        image: "assets/images/tseng.jpg", 
+        image: "images/tseng_resize.jpg", 
         audio: "assets/audio/tseng.mp3" 
     },
     {
         name: "Pisces",
-        character: "Rude", 
+        character: "Genesis", 
         dateRange: "February 19 - March 20", 
         start: { month: 2, day: 19 }, 
         end: { month: 3, day: 20 }, 
-        image: "assets/images/rude.jpg", 
-        audio: "assets/audio/rude.mp3" 
+        image: "images/genesis_resize.jpg", 
+        audio: "assets/audio/genesis.mp3" 
     } 
 ] 
 
@@ -213,49 +213,83 @@ if (signContainer && outputArea) {
 
 // Birthday lookup button event listener
 if (lookupBtn && dateInput && outputArea) {
+
     lookupBtn.addEventListener('click', () => {
+
         const text = dateInput.value;
 
+
+
         if (!text) {
+
             outputArea.textContent = 'Please enter a valid date.';
+
             return;
+
         }
 
         const [year, monthStr, dayStr] = text.split('-');
+
         const month = parseInt(monthStr, 10);
+
         const day = parseInt(dayStr, 10);
+
+
 
         const matchedSign = findDate(month, day);
 
+
+
         outputArea.textContent = ''; // Clear previous output
 
+
+
         const resultDiv = document.createElement('div');
+
         resultDiv.classList.add('result-item');
 
-        if (matchedSign) {
-            const zodiac = document.createElement('h3');
-            zodiac.textContent = `Zodiac Sign: ${matchedSign.name}`;
 
-            // Create image element with safe fallback
-            const charImg = document.createElement('img');
+
+        if (matchedSign) {
+
+            const zodiac = document.createElement('h3');
+
+            zodiac.textContent = `Zodiac Sign: ${matchedSign.name}`; 
+
+
+
+            const charImage = document.createElement('img'); 
+
             charImg.src = matchedSign.image || (matchedSign.img ? matchedSign.img.src : '');
+
             charImg.alt = matchedSign.character;
+
             charImg.classList.add('result-image');
 
+
+
             const charText = document.createElement('p');
+
             charText.textContent = `FF7 Character: ${matchedSign.character} | Date Range: ${matchedSign.dateRange}`;
 
-            // Append everything correctly
-            resultDiv.appendChild(zodiac);
-            resultDiv.appendChild(charImg);
+
+
+            resultDiv.appendChild(zodiac); 
+
             resultDiv.appendChild(charText);
 
         } else {
+
             resultDiv.textContent = 'No matching zodiac sign found.';
+
         }
 
+
+
         outputArea.appendChild(resultDiv);
+
     });
+
 }
 
 
