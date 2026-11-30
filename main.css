@@ -1,0 +1,115 @@
+/* General Page Styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #121218;
+    color: #e0e0e0;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 24px;
+}
+
+/* Birthday Input Section */
+.input-section {
+    background: #1e1e28;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #3b3b4f;
+}
+
+.input-section label {
+    font-size: 1rem;
+}
+
+.input-section input[type="date"] {
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid #444;
+    background: #2a2a38;
+    color: #fff;
+}
+
+.input-section button {
+    padding: 8px 16px;
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s ease;
+}
+
+.input-section button:hover {
+    background-color: #2563eb;
+}
+
+/* Sign Container Grid (Turns buttons into a neat responsive grid) */
+.sign-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+/* Individual Character Buttons in the Grid */
+.sign-grid button {
+    background: #1e1e28;
+    border: 2px solid #3b3b4f;
+    border-radius: 8px;
+    padding: 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.sign-grid button:hover {
+    transform: translateY(-3px);
+    border-color: #60a5fa;
+    background: #252533;
+}
+
+/* Character Images inside the Buttons */
+.sign-grid button img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #4b5563;
+}
+
+/* Output Result Area */
+.output-area {
+    margin-top: 24px;
+    padding: 16px;
+    background: #1e1e28;
+    border: 1px solid #3b3b4f;
+    border-radius: 8px;
+    text-align: center;
+    min-height: 60px;
+}
+
+.result-item h3 {
+    margin: 0 0 8px 0;
+    color: #60a5fa;
+}
+
+.result-item p {
+    margin: 0;
+    color: #d1d5db;
+}

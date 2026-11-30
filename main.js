@@ -227,8 +227,8 @@ if (lookupBtn && dateInput && outputArea) {
         resultDiv.classList.add('result-item');
 
         if (matchedSign) {
-            const heading = document.createElement('h3');
-            heading.textContent = `Zodiac Sign: ${matchedSign.name}`;
+            const zodiac = document.createElement('h3');
+            zodiac.textContent = `Zodiac Sign: ${matchedSign.name}`;
 
             const charText = document.createElement('p');
             charText.textContent = `FF7 Character: ${matchedSign.character} | Date Range: ${matchedSign.dateRange}`;
