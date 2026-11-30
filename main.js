@@ -231,7 +231,12 @@ if (lookupBtn && dateInput && outputArea) {
 
         if (matchedSign) {
             const zodiac = document.createElement('h3');
-            zodiac.textContent = `Zodiac Sign: ${matchedSign.name}`;
+            zodiac.textContent = `Zodiac Sign: ${matchedSign.name}`; 
+
+            const charImage = document.createElement('img'); 
+            charImg.src = matchedSign.image || (matchedSign.img ? matchedSign.img.src : '');
+            charImg.alt = matchedSign.character;
+            charImg.classList.add('result-image');
 
             const charText = document.createElement('p');
             charText.textContent = `FF7 Character: ${matchedSign.character} | Date Range: ${matchedSign.dateRange}`;
