@@ -286,10 +286,8 @@ if (lookupBtn && dateInput && outputArea) {
            
 
             if(matchedSign.audio) { 
-                const characterAudio = document.createElement('audio');
-                characterAudio.src = matchedSign.audio;
-                characterAudio.controls = true; 
-                resultDiv.appendChild(characterAudio); 
+                const characterAudio = new Audio(matchedSign.audio);  
+                characterAudio.play();
             }
 
         } else {
