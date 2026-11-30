@@ -258,7 +258,7 @@ if (lookupBtn && dateInput && outputArea) {
 
 
 
-            const charImage = document.createElement('img'); 
+            const charImg = document.createElement('img'); 
 
             charImg.src = matchedSign.image || (matchedSign.img ? matchedSign.img.src : '');
 
