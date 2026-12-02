@@ -224,7 +224,7 @@ if (lookup_btn && date_input && output_area) {
 
 
             const char_text = document.createElement('p');
-            char_text.textContent = `FF7 Character: ${matched_sign.character} | Date Range: ${matched_sign.dateRange}`;
+            char_text.textContent = `FF7 Character: ${matched_sign.character} | Date Range: ${matched_sign.date_range}`;
 
 
 
