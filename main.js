@@ -27,7 +27,7 @@ const zodiac_signs = [
         start: { month: 5, day: 21 },
         end: { month: 6, day: 20 },
         image: "assets/images/zack.jpg",
-        audio: 
+        audio: "audio/zack.mp3"
     }, 
     { 
         name: "Cancer", 
@@ -36,7 +36,7 @@ const zodiac_signs = [
         start: { month: 6, day: 21 },   
         end: { month: 7, day: 22 },
         image: 
-        audio: 
+        audio: "audio/yuffie.mp3"
     }, 
     { 
         name: "Leo", 
@@ -54,7 +54,7 @@ const zodiac_signs = [
         start: { month: 8, day: 23 },
         end: { month: 9, day: 22 },
         image: "images/aerith_resize.jpg",
-        audio:
+        audio: "audio/aerith.mp3"
     },
     { 
         name: "Libra",
@@ -63,7 +63,7 @@ const zodiac_signs = [
         start: { month: 9, day: 23 },
         end: { month: 10, day: 22 },
         image: 
-        audio: 
+        audio: "audio/vincent.mp3"
     }, 
     {
         name: "Scorpio",
@@ -90,7 +90,7 @@ const zodiac_signs = [
         start: { month: 12, day: 22 },
         end: { month: 1, day: 19 },
         image: "images/rufus_resize.jpg",
-        audio: 
+        audio: "audio/Rufus.mp3"
     },
     {
         name:"Aquarius", 
@@ -99,7 +99,7 @@ const zodiac_signs = [
         start: { month: 1, day: 20 }, 
         end: { month: 2, day: 18 }, 
         image: "images/tseng_resize.jpg", 
-        audio: 
+        audio: "audio/Rude.mp3"
     },
     {
         name: "Pisces",
