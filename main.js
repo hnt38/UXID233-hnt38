@@ -134,6 +134,11 @@ function find_date(month, day) {
     } 
     return null;
 }  
+function play_character_audio(audio_path) {
+    if (!audio_path) return;
+    const characterAudio = new Audio(audio_path);
+    characterAudio.play().catch(err => console.log("Audio play blocked/failed:", err));
+} 
 
 
 //  Find the different  elements on the page:
@@ -172,7 +177,7 @@ if (sign_container && output_area) {
             resultDiv.appendChild(heading);
 
             const desc = document.createElement('p');
-            desc.textContent = `FF7 Character: ${sign.character} | Date Range: ${sign.dateRange}`;
+            desc.textContent = `FF7 Character: ${sign.character} | Date Range: ${sign.date_range}`;
             resultDiv.appendChild(desc);
 
             // Append the generated result to the live region output area
@@ -224,7 +229,7 @@ if (lookup_btn && date_input && output_area) {
 
 
             const char_text = document.createElement('p');
-            char_text.textContent = `FF7 Character: ${matched_sign.character} | Date Range: ${matched_sign.date_Range}`;
+            char_text.textContent = `FF7 Character: ${matched_sign.character} | Date Range: ${matched_sign.date_ange}`;
 
 
 
