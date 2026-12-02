@@ -26,7 +26,7 @@ const zodiac_signs = [
         date_range: "May 21 - June 20",
         start: { month: 5, day: 21 },
         end: { month: 6, day: 20 },
-        image: "assets/images/zack.jpg",
+        image: "images/zack.jpg",
         audio: "audio/zack.mp3"
     }, 
     { 
