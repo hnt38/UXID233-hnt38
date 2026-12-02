@@ -108,7 +108,7 @@ const zodiac_signs = [
         start: { month: 2, day: 19 }, 
         end: { month: 3, day: 20 }, 
         image: "images/genesis_resize.jpg", 
-        audio: "audio/Genesis.mp3"
+        audio: "audio/Gensis.mp3"
     } 
 ] 
 
