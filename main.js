@@ -172,7 +172,7 @@ if (sign_container && output_area) {
             resultDiv.appendChild(heading);
 
             const desc = document.createElement('p');
-            desc.textContent = `FF7 Character: ${sign.character} | Date Range: ${sign.dateRange}`;
+            desc.textContent = `FF7 Character: ${sign.character} | Date Range: ${sign.date_range}`;
             resultDiv.appendChild(desc);
 
             // Append the generated result to the live region output area
