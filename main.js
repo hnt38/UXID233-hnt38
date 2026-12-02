@@ -112,84 +112,34 @@ const zodiac_signs = [
     } 
 ] 
 
-// Source: Course Lectue Notes 
+// Source: Course Lecture Notes (Date-value comparison pattern)
 function get_date_value(month, day) { 
     return month * 100 + day; 
 } 
- // a look up function that uses a loop and a range to check over the data 
+
+// Source: Course Lecture Notes & AI-assisted logic — prompt "write a date range lookup function handling year-wrap"
+// — Gemini, 2026-11-15. Modified to match sign data keys and snake_case.
 function find_date(month, day) {
-    const targetValue = get_date_value(month, day);
+    const target_value = get_date_value(month, day);
 
     for (const sign of zodiac_signs) {
-        const startValue = get_date_value(sign.start.month, sign.start.day);
-        const endValue = get_date_value(sign.end.month, sign.end.day);
-        const wraps = startValue > endValue; // Check if the date range wraps around the year
+        const start_value = get_date_value(sign.start.month, sign.start.day);
+        const end_value = get_date_value(sign.end.month, sign.end.day);
+        const wraps = start_value > end_value; 
 
-        if (!wraps && targetValue >= startValue && targetValue <= endValue) { 
+        if (!wraps && target_value >= start_value && target_value <= end_value) { 
             return sign;
         } 
-        if (wraps && (targetValue >= startValue || targetValue <= endValue)) {
+        if (wraps && (target_value >= start_value || target_value <= end_value)) {
             return sign;
         } 
     } 
-    return null;
-}  
-
-
-//  Find the different  elements on the page:
-const sign_container = document.querySelector('#signContainer'); // Container for the zodiac sign cards
-const date_input = document.querySelector('input#birthDate'); // Input field for the birth date
-const lookup_btn = document.querySelector('button#lookupBtn'); // Button to trigger the lookup
-const output_area = document.querySelector('#outputArea'); // Area to display the lookup results
-       
-
-// AI: prompt "generate DOM rendering loop for signContainer buttons"
-// — Gemini, 2026-11-15. Modified to use snake_case and integrate audio playback.
-if (sign_container && output_area) {
-    
-    zodiac_signs.forEach(sign => {
-        const char_button = document.createElement('button');
-        char_button.type = 'button'; 
-        char_button.textContent = `${sign.character} (${sign.name})`;
-
-        //add event listener using addEventListener (lecture notes)
-        char_button.addEventListener('click', (event) => { 
-
-            if (sign.audio) { 
-                const characterAudio = new Audio(sign.audio); 
-                characterAudio.play();
-                
-            };
-            // Clear previous results from the output area
-            output_area.textContent = '';
-
-            // Create a new result container to display the clicked character
-            const resultDiv = document.createElement('div');
-            resultDiv.classList.add('result-item');
-
-            const heading = document.createElement('h3');
-            heading.textContent = `Zodiac Sign: ${sign.name}`;
-            resultDiv.appendChild(heading);
-
-            const desc = document.createElement('p');
-            desc.textContent = `FF7 Character: ${sign.character} | Date Range: ${sign.date_range}`;
-            resultDiv.appendChild(desc);
-
-            // Append the generated result to the live region output area
-            output_area.appendChild(resultDiv);
-        });
-
-        // 4. Add the finished button into your HTML container grid
-        sign_container.appendChild(char_button);
-    });
+    return null; 
 } 
- 
-// AI: prompt "write birthday lookup button click event listener with validation and image rendering"
-// — Gemini, 2026-11-15. Modified to handle element selectors and output reset.
+
+// Birthday lookup button event listener
 if (lookup_btn && date_input && output_area) {
-
     lookup_btn.addEventListener('click', () => {
-
         const text = date_input.value;
 
         if (!text) {
@@ -197,36 +147,33 @@ if (lookup_btn && date_input && output_area) {
             return;
         }
 
-        const [year, monthStr, dayStr] = text.split('-');
-        const month = parseInt(monthStr, 10);
-        const day = parseInt(dayStr, 10);
+        const parts = text.split('-');
+        if (parts.length < 3) {
+            output_area.textContent = 'Please select a complete date.';
+            return;
+        }
+
+        const month = parseInt(parts[1], 10);
+        const day = parseInt(parts[2], 10);
 
         const matched_sign = find_date(month, day);
 
-        output_area.textContent = '';
+        output_area.textContent = ''; 
 
         const result_div = document.createElement('div');
         result_div.classList.add('result-item');
-
-
 
         if (matched_sign) {
             const zodiac = document.createElement('h3');
             zodiac.textContent = `Zodiac Sign: ${matched_sign.name}`; 
 
-
+            const char_text = document.createElement('p');
+            char_text.textContent = `FF7 Character: ${matched_sign.character} | Date Range: ${matched_sign.date_range}`;
 
             const char_img = document.createElement('img'); 
             char_img.src = matched_sign.image;
             char_img.alt = matched_sign.character;
             char_img.classList.add('result-image');
-
-
-
-            const char_text = document.createElement('p');
-            char_text.textContent = `FF7 Character: ${matched_sign.character} | Date Range: ${matched_sign.date_range}`;
-
-
 
             result_div.appendChild(zodiac); 
             result_div.appendChild(char_text); 
@@ -234,13 +181,11 @@ if (lookup_btn && date_input && output_area) {
            
             play_character_audio(matched_sign.audio); 
         } else {
-
             result_div.textContent = 'No matching zodiac sign found.';
-
         }
+
         output_area.appendChild(result_div);
     });
-
 }
 
 
