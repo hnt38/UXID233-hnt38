@@ -201,7 +201,7 @@ if (lookup_btn && date_input && output_area) {
         const month = parseInt(monthStr, 10);
         const day = parseInt(dayStr, 10);
 
-        const matchedSign = find_date(month, day);
+        const matched_sign = find_date(month, day);
 
         output_area.textContent = '';
 
@@ -210,21 +210,21 @@ if (lookup_btn && date_input && output_area) {
 
 
 
-        if (matchedSign) {
+        if (matched_sign) {
             const zodiac = document.createElement('h3');
-            zodiac.textContent = `Zodiac Sign: ${matchedSign.name}`; 
+            zodiac.textContent = `Zodiac Sign: ${matched_sign.name}`; 
 
 
 
             const char_img = document.createElement('img'); 
-            char_img.src = matchedSign.image;
-            char_img.alt = matchedSign.character;
+            char_img.src = matched_sign.image;
+            char_img.alt = matched_sign.character;
             char_img.classList.add('result-image');
 
 
 
             const char_text = document.createElement('p');
-            char_text.textContent = `FF7 Character: ${matchedSign.character} | Date Range: ${matchedSign.dateRange}`;
+            char_text.textContent = `FF7 Character: ${matched_sign.character} | Date Range: ${matched_sign.dateRange}`;
 
 
 
@@ -232,13 +232,13 @@ if (lookup_btn && date_input && output_area) {
             result_div.appendChild(char_text); 
             result_div.appendChild(char_img);  
            
-            play_character_audio(matchedSign.audio); 
+            play_character_audio(matched_sign.audio); 
         } else {
 
             result_div.textContent = 'No matching zodiac sign found.';
 
         }
-        output_area.appendChild(resultDiv);
+        output_area.appendChild(result_div);
     });
 
 }
