@@ -1,14 +1,11 @@
-function messageLog() { 
-    console.log("Hello, this is a message log!"); 
-}  
-messageLog();  
+
 //Start of const for 12 zodiac signs 
 
-const zodiacSigns = [ 
+const zodiac_signs = [ 
     { 
         name: "Aries", 
         character: "Barret Wallace", 
-        dateRange: "March 21 - April 19", 
+        date_range: "March 21 - April 19", 
         start: { month: 3, day: 21 }, 
         end: { month: 4, day: 19 },  
         image: "images/barret_resize.jpg",
@@ -17,7 +14,7 @@ const zodiacSigns = [
     {
         name: "Taurus", 
         character: "Tifa Lockhart", 
-        dateRange: "April 20 - May 20", 
+        date_range: "April 20 - May 20", 
         start: { month: 4, day: 20 },
         end: { month: 5, day: 20 },
         image: "images/tifa2.jpg",
@@ -26,7 +23,7 @@ const zodiacSigns = [
     { 
         name: "Gemini", 
         character: "Zack Fair",
-        dateRange: "May 21 - June 20",
+        date_range: "May 21 - June 20",
         start: { month: 5, day: 21 },
         end: { month: 6, day: 20 },
         image: "assets/images/zack.jpg",
@@ -35,7 +32,7 @@ const zodiacSigns = [
     { 
         name: "Cancer", 
         character: "Cid Highwind",
-        dateRange: "June 21 - July 22",
+        date_range: "June 21 - July 22",
         start: { month: 6, day: 21 },   
         end: { month: 7, day: 22 },
         image: "assets/images/cid.jpg",
@@ -44,7 +41,7 @@ const zodiacSigns = [
     { 
         name: "Leo", 
         character: "Cloud Strife",
-        dateRange: "July 23 - August 22",
+        date_range: "July 23 - August 22",
         start: { month: 7, day: 23 },
         end: { month: 8, day: 22 },
         image: "images/cloud_resize.jpg",
@@ -53,7 +50,7 @@ const zodiacSigns = [
     { 
         name: "Virgo",
         character: "Aerith Gainsborough", 
-        dateRange: "August 23 - September 22", 
+        date_range: "August 23 - September 22", 
         start: { month: 8, day: 23 },
         end: { month: 9, day: 22 },
         image: "images/aerith_resize.jpg",
@@ -62,7 +59,7 @@ const zodiacSigns = [
     { 
         name: "Libra",
         character: "Vincent Valentine",
-        dateRange: "September 23 - October 22",
+        date_range: "September 23 - October 22",
         start: { month: 9, day: 23 },
         end: { month: 10, day: 22 },
         image: "images/vincent.jpg",
@@ -71,7 +68,7 @@ const zodiacSigns = [
     {
         name: "Scorpio",
         character: "Sephiroth",
-        dateRange: "October 23 - November 21",
+        date_range: "October 23 - November 21",
         start: { month: 10, day: 23 },
         end: { month: 11, day: 21 },
         image: "images/sephiroth_resize.jpg",
@@ -80,7 +77,7 @@ const zodiacSigns = [
     { 
         name:"Sagittarius",
         character: "Reno", 
-        dateRange: "November 22 - December 21", 
+        date_range: "November 22 - December 21", 
         start: { month: 11, day: 22 },
         end: { month: 12, day: 21 },
         image: "images/reno_resize.jpg",
@@ -89,7 +86,7 @@ const zodiacSigns = [
     {
         name: "Capricorn",
         character: "Rufus Shinra", 
-        dateRange: "December 22 - January 19",
+        date_range: "December 22 - January 19",
         start: { month: 12, day: 22 },
         end: { month: 1, day: 19 },
         image: "images/rufus_resize.jpg",
@@ -98,7 +95,7 @@ const zodiacSigns = [
     {
         name:"Aquarius", 
         character: "Tseng",
-        dateRange: "January 20 - February 18", 
+        date_range: "January 20 - February 18", 
         start: { month: 1, day: 20 }, 
         end: { month: 2, day: 18 }, 
         image: "images/tseng_resize.jpg", 
@@ -107,7 +104,7 @@ const zodiacSigns = [
     {
         name: "Pisces",
         character: "Genesis", 
-        dateRange: "February 19 - March 20", 
+        date_range: "February 19 - March 20", 
         start: { month: 2, day: 19 }, 
         end: { month: 3, day: 20 }, 
         image: "images/genesis_resize.jpg", 
@@ -117,16 +114,16 @@ const zodiacSigns = [
 
 // Function to find a sign based on a birth date 
 
-function getDateValue(month, day) { 
+function get_date_value(month, day) { 
     return month * 100 + day; 
 } 
  // a look up function that uses a loop and a range to check over the data 
-function findDate(month, day) {
-    const targetValue = getDateValue(month, day);
+function find_date(month, day) {
+    const targetValue = get_date_value(month, day);
 
-    for (const sign of zodiacSigns) {
-        const startValue = getDateValue(sign.start.month, sign.start.day);
-        const endValue = getDateValue(sign.end.month, sign.end.day);
+    for (const sign of zodiac_signs) {
+        const startValue = get_date_value(sign.start.month, sign.start.day);
+        const endValue = get_date_value(sign.end.month, sign.end.day);
         const wraps = startValue > endValue; // Check if the date range wraps around the year
 
         if (!wraps && targetValue >= startValue && targetValue <= endValue) { 
@@ -137,55 +134,26 @@ function findDate(month, day) {
         } 
     } 
     return null; // Return null if no matching sign is found 
-} 
+}  
 
 
 //  Find the different  elements on the page:
-const signContainer = document.querySelector('#signContainer'); // Container for the zodiac sign cards
-const dateInput = document.querySelector('input#birthDate'); // Input field for the birth date
-const lookupBtn = document.querySelector('button#lookupBtn'); // Button to trigger the lookup
-const outputArea = document.querySelector('#outputArea'); // Area to display the lookup results
-
-//if (signContainer) {
-    //zodiacSigns.forEach(sign => {
-        // Create the new card element, set its text, and add a class:
-        //const card = document.createElement('div');
-        //card.classList.add('sign-card');
-
-        // Create and add the title:
-        //const title = document.createElement('h3');
-        //title.textContent = sign.name;
-        //card.appendChild(title);
-
-        // Create and add the date range:
-        //const dateRange = document.createElement('p');
-        //dateRange.textContent = sign.dateRange;
-        //card.appendChild(dateRange);
-
-        // Create and add the character name:
-        //const character = document.createElement('p');
-        //character.textContent = `FF7 Match: ${sign.character}`;
-        //card.appendChild(character);
-
-        // adds the completed card to the container on the page:
-        //signContainer.appendChild(card);
-
- // Find your button container on the page
-//const buttonContainer = document.querySelector('#buttonContainer');
+const sign_container = document.querySelector('#signContainer'); // Container for the zodiac sign cards
+const date_input = document.querySelector('input#birthDate'); // Input field for the birth date
+const lookup_btn = document.querySelector('button#lookupBtn'); // Button to trigger the lookup
+const output_area = document.querySelector('#outputArea'); // Area to display the lookup results
+       
 
 // Check if the container exists so it doesn't cause errors
-if (signContainer && outputArea) {
+if (sign_container && output_area) {
     
-    zodiacSigns.forEach(sign => {
-        // 1. Create a real <button> element (crucial for accessibility: tab-stop, Enter/Space support)
-        const charButton = document.createElement('button');
-        charButton.type = 'button'; // Best practice for buttons on the same page
-        
-        // 2. Give the button a visible name (its accessible name for screen readers)
-        charButton.textContent = `${sign.character} (${sign.name})`;
+    zodiac_signs.forEach(sign => {
+        const char_button = document.createElement('button');
+        char_button.type = 'button'; 
+        char_button.textContent = `${sign.character} (${sign.name})`;
 
-        // 3. Wire the event listener using addEventListener (as taught in lecture)
-        charButton.addEventListener('click', (event) => { 
+        //add event listener using addEventListener (lecture notes)
+        char_button.addEventListener('click', (event) => { 
 
             if (sign.audio) { 
                 const characterAudio = new Audio(sign.audio); 
@@ -193,7 +161,7 @@ if (signContainer && outputArea) {
                 
             };
             // Clear previous results from the output area
-            outputArea.textContent = '';
+            output_area.textContent = '';
 
             // Create a new result container to display the clicked character
             const resultDiv = document.createElement('div');
@@ -208,98 +176,69 @@ if (signContainer && outputArea) {
             resultDiv.appendChild(desc);
 
             // Append the generated result to the live region output area
-            outputArea.appendChild(resultDiv);
+            output_area.appendChild(resultDiv);
         });
 
         // 4. Add the finished button into your HTML container grid
-        signContainer.appendChild(charButton);
+        sign_container.appendChild(char_button);
     });
 } 
  
 
 // Birthday lookup button event listener
-if (lookupBtn && dateInput && outputArea) {
+if (lookup_btn && date_input && output_area) {
 
-    lookupBtn.addEventListener('click', () => {
+    lookup_btn.addEventListener('click', () => {
 
-        const text = dateInput.value;
-
-
+        const text = date_input.value;
 
         if (!text) {
-
-            outputArea.textContent = 'Please enter a valid date.';
-
+            output_area.textContent = 'Please enter a valid date.';
             return;
-
         }
 
         const [year, monthStr, dayStr] = text.split('-');
-
         const month = parseInt(monthStr, 10);
-
         const day = parseInt(dayStr, 10);
 
+        const matchedSign = find_date(month, day);
 
+        output_area.textContent = '';
 
-        const matchedSign = findDate(month, day);
-
-
-
-        outputArea.textContent = ''; // Clear previous output
-
-
-
-        const resultDiv = document.createElement('div');
-
-        resultDiv.classList.add('result-item');
+        const result_div = document.createElement('div');
+        result_div.classList.add('result-item');
 
 
 
         if (matchedSign) {
-
             const zodiac = document.createElement('h3');
-
             zodiac.textContent = `Zodiac Sign: ${matchedSign.name}`; 
 
 
 
-            const charImg = document.createElement('img'); 
-
-            charImg.src = matchedSign.image;
-            charImg.alt = matchedSign.character;
-
-            charImg.classList.add('result-image');
+            const char_img = document.createElement('img'); 
+            char_img.src = matchedSign.image;
+            char_img.alt = matchedSign.character;
+            char_img.classList.add('result-image');
 
 
 
-            const charText = document.createElement('p');
-
-            charText.textContent = `FF7 Character: ${matchedSign.character} | Date Range: ${matchedSign.dateRange}`;
-
+            const char_text = document.createElement('p');
+            char_text.textContent = `FF7 Character: ${matchedSign.character} | Date Range: ${matchedSign.dateRange}`;
 
 
-            resultDiv.appendChild(zodiac); 
 
-            resultDiv.appendChild(charText); 
-            resultDiv.appendChild(charImg);  
+            result_div.appendChild(zodiac); 
+            result_div.appendChild(char_text); 
+            result_div.appendChild(char_img);  
            
-
-            if(matchedSign.audio) { 
-                const characterAudio = new Audio(matchedSign.audio);  
-                characterAudio.play();
-            }
-
+            play_character_audio(matchedSign.audio); 
         } else {
 
-            resultDiv.textContent = 'No matching zodiac sign found.';
+            result_div.textContent = 'No matching zodiac sign found.';
 
         }
-
-
-
-        outputArea.appendChild(resultDiv);
-
+        output_area.appendChild(resultDiv);
     });
 
 }
