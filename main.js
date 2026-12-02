@@ -112,8 +112,7 @@ const zodiac_signs = [
     } 
 ] 
 
-// Function to find a sign based on a birth date 
-
+// Source: Course Lectue Notes 
 function get_date_value(month, day) { 
     return month * 100 + day; 
 } 
@@ -133,7 +132,7 @@ function find_date(month, day) {
             return sign;
         } 
     } 
-    return null; // Return null if no matching sign is found 
+    return null;
 }  
 
 
@@ -144,7 +143,8 @@ const lookup_btn = document.querySelector('button#lookupBtn'); // Button to trig
 const output_area = document.querySelector('#outputArea'); // Area to display the lookup results
        
 
-// Check if the container exists so it doesn't cause errors
+// AI: prompt "generate DOM rendering loop for signContainer buttons"
+// — Gemini, 2026-11-15. Modified to use snake_case and integrate audio playback.
 if (sign_container && output_area) {
     
     zodiac_signs.forEach(sign => {
@@ -184,8 +184,8 @@ if (sign_container && output_area) {
     });
 } 
  
-
-// Birthday lookup button event listener
+// AI: prompt "write birthday lookup button click event listener with validation and image rendering"
+// — Gemini, 2026-11-15. Modified to handle element selectors and output reset.
 if (lookup_btn && date_input && output_area) {
 
     lookup_btn.addEventListener('click', () => {
