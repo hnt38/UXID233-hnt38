@@ -35,7 +35,7 @@ const zodiac_signs = [
         date_range: "June 21 - July 22",
         start: { month: 6, day: 21 },   
         end: { month: 7, day: 22 },
-        image: 
+        image: "images/yuffie.jpg",
         audio: "audio/yuffie.mp3"
     }, 
     { 
@@ -62,7 +62,7 @@ const zodiac_signs = [
         date_range: "September 23 - October 22",
         start: { month: 9, day: 23 },
         end: { month: 10, day: 22 },
-        image: 
+        image: "images/vincent.jpg",
         audio: "audio/vincent.mp3"
     }, 
     {
