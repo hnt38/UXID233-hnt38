@@ -16,6 +16,8 @@ In accordance with the course AI policy, the AI tools used during the developmen
 
 *   **Gemini** — Generated the initial structural logic and date-range comparison algorithm for `find_date()` to handle the Capricorn year-wrap across December and January. Modified by hand to use `snake_case` naming conventions, integrate custom data keys, and connect directly to the dynamic DOM renderer.
 *   **Gemini** — Assisted in structuring the audio-management helper function `play_character_audio()` to ensure single-instance audio playback without overlapping sound effects. Reviewed and tested manually. 
-*   **Class Lecture Notes** — Used the conceptual examples and date-value conversion pattern (`month * 100 + day`) from course lecture materials to write `get_date_value()` and `find_date()`.
-*   **No AI used** for the visual asset styling, custom CSS layout design or the writing of this README. 
+*   **Class Lecture Notes** — Used the conceptual examples and date-value conversion pattern (`month * 100 + day`) from course lecture materials to write `get_date_value()` and `find_date()`. 
+ * Gemini — generated the initial implementation for the collapsible help screen toggle and aria-expanded accessibility attributes. Modified by hand to integrate with the project's custom dark theme CSS styles.
+*   **No AI used** for the visual asset styling, custom CSS layout design or the writing of this README.  
+
 

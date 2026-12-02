@@ -246,6 +246,25 @@ if (lookup_btn && date_input && output_area) {
         output_area.appendChild(result_div);
     });
 
+const help_btn = document.querySelector('#helpToggleBtn');
+const help_content = document.querySelector('#helpContent');
+// AI: prompt "write toggle logic for collapsible help panel with aria-expanded update"
+// — Gemini, 2026-11-15. Modified to use snake_case and match element IDs.
+if (help_btn && help_content) {
+    help_btn.addEventListener('click', () => {
+        const is_hidden = help_content.hasAttribute('hidden');
+        
+        if (is_hidden) {
+            help_content.removeAttribute('hidden');
+            help_btn.setAttribute('aria-expanded', 'true');
+            help_btn.textContent = '✕ Close Help';
+        } else {
+            help_content.setAttribute('hidden', '');
+            help_btn.setAttribute('aria-expanded', 'false');
+            help_btn.textContent = '❓ How to Use This App';
+        }
+    });
+}
 }
 
 

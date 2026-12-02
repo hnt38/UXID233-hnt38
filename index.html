@@ -14,7 +14,24 @@
             <h2>How to Use This App</h2>
             <p>1. Enter your birth date in the date picker below and click <strong>Reveal Character</strong> to find your Final Fantasy VII zodiac match and hear their theme audio.</p>
             <p>2. Or, click directly on any of the 12 character buttons below to instantly explore that sign's details and music!</p>
-        </section>
+        </section> 
+
+        <!-- AI: prompt "generate an accessible collapsible help screen section with aria attributes" -->
+<!-- — Gemini, 2026-11-15. Modified to match project CSS classes. -->
+<section class="help-section">
+    <button type="button" id="helpToggleBtn" aria-expanded="false" aria-controls="helpContent">
+        ❓ How to Use This App
+    </button>
+    <div id="helpContent" class="help-content" hidden>
+        <h3>Welcome to the FF7 Zodiac Lookup!</h3>
+        <p>Discover your Final Fantasy VII character match using two simple methods:</p>
+        <ul>
+            <li><strong>Birthday Lookup:</strong> Select your birth date in the calendar input and click "Reveal Character" to view your matched zodiac sign, portrait, and character details.</li>
+            <li><strong>Grid Selection:</strong> Click any of the 12 interactive character buttons in the grid below to instantly view that sign's details and play its theme audio.</li>
+        </ul>
+        <p><em>Tip: Your last selected sign or lookup will persist across reloads!</em></p>
+    </div>
+</section>
         <!-- birthday input -->
         <section class="input-section"> 
             <label for="birthDate">Enter your birthday to find your Final Fantasy VII character:</label>
