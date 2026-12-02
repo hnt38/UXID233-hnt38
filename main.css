@@ -1,5 +1,6 @@
 /*  Page Styling */
-body {
+body { 
+    background-image: url('images/background.jpg');
     font-family: Arial, sans-serif;
     background-color: #121218;
     color: #e0e0e0;
